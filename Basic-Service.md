@@ -1,7 +1,25 @@
 This sample registers a file store request callback with DXL as part of a
-custom service. The sample uses a client application wrapper to send a file via
-the DXL fabric to the request callback for storage. The progress and result of
-the file storage operation are displayed to the console.
+"custom" service.
+
+Following the instructions in the
+[Running](https://opendxl-community.github.io/opendxl-file-transfer-service-python/pydoc/running.html)
+document in the SDK, you can register a standalone File Transfer service with
+the DXL fabric. This example shows how you can, alternatively, add file storage
+capabilities to your own service &mdash; avoiding the need to register a
+separate, standalone service with the DXL fabric.
+
+The standalone File Transfer service has its own
+[Service Configuration File](https://opendxl-community.github.io/opendxl-file-transfer-service-python/pydoc/configuration.html#file-transfer-dxl-python-service-dxlfiletransferservice-config)
+for managing file storage settings &mdash; for example, the root directory
+under which files are stored. With the "custom" service approach, you pass the
+desired configuration values directly into the `FileStoreRequestCallback()`
+instance during construction. If you want to give end users the ability to
+configure these settings, you could expose them as part of your service's own
+configuration file.
+
+The sample uses a client application wrapper to send a file via the
+DXL fabric to the request callback for storage. The progress and result of the
+file storage operation are displayed to the console.
 
 ### Sample Code
 
